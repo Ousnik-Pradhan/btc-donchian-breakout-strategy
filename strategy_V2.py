@@ -1,17 +1,4 @@
-#!/usr/bin/env python3
-"""
-BTC Donchian 20/10 + EMA200 + Wilder ATR position sizing + 15% equity breaker.
 
-Long-only spot model. Signals and fills occur at 4h candle close.
-No leverage, no pyramiding, no take-profit, no intrabar execution.
-
-Supports Binance-style OHLC CSVs (Open time/Open/High/Low/Close) and
-date-labelled OHLC exports (Date/Open/High/Low/Close).
-
-Example:
-  python btc_donchian_backtest.py --csv BTCUSD_historical_data.csv \
-      --start 2026-10-04T08:00:00Z --end 2026-11-18 --compare
-"""
 from __future__ import annotations
 
 import argparse
