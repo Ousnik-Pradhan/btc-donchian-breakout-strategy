@@ -1,18 +1,4 @@
-#!/usr/bin/env python3
-"""
-Donchian 20/10 breakout + EMA200 trend filter, ATR-sized, 15% equity circuit breaker.
-BTCUSDT spot, 4h candles, long only, one position, no pyramiding, no take profit.
 
-All signals and fills happen at the CLOSE of the signal bar (no intrabar logic,
-no slippage, 0.1% fee per side). Indicators use only data up to and including the
-current bar, so there is no lookahead.
-
-Usage:
-    python donchian_backtest.py --csv btc_4h_data_2018_to_2025.csv
-    python donchian_backtest.py --csv btc_4h_data_2018_to_2025.csv --compare
-    python donchian_backtest.py --csv ... --risk 0.02          # 2% ATR risk target
-    python donchian_backtest.py --csv ... --full-equity        # 100% equity, no ATR sizing
-"""
 from __future__ import annotations
 
 import argparse
