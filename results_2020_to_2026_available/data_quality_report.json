@@ -1,0 +1,53 @@
+{
+  "source_file": "btc_4h_data_2018_to_2025.csv",
+  "input_rows": 18513,
+  "valid_rows_after_null_drop": 18512,
+  "null_or_unparseable_rows_dropped": 1,
+  "duplicates_dropped": 2,
+  "invalid_ohlc_rows": 0,
+  "first_bar_open_utc": "2019-08-20T00:00:00+00:00",
+  "last_bar_open_utc": "2026-06-15T12:00:00+00:00",
+  "last_bar_close_utc": "2026-06-15T16:00:00+00:00",
+  "bars_after_date_filters": 14949,
+  "interval_distribution": {
+    "0 days 04:00:00": 14947,
+    "0 days 08:00:00": 1
+  },
+  "nonstandard_intervals": 1,
+  "missing_expected_bars_estimate": 1,
+  "gaps": [
+    {
+      "previous_bar_open": "2020-02-19T08:00:00+00:00",
+      "next_bar_open": "2020-02-19T16:00:00+00:00",
+      "actual_gap_hours": 8.0,
+      "missing_expected_bars": 1
+    }
+  ],
+  "detected_price_discontinuities_over_15pct": [],
+  "dropped_user_specified_times": [],
+  "timezone_assumption": "Naive date/time values are interpreted as UTC; source timezone was not supplied.",
+  "instrument_note": "Input filename/header says BTCUSD; it is not verified as Binance BTCUSDT spot data.",
+  "bar_interval_assumption": "4 hours, inferred from the supplied series.",
+  "requested_test_start": "2020-01-01",
+  "requested_test_end_inclusive": "2026-11-18",
+  "actual_test_first_close_utc": "2020-01-01T04:00:00+00:00",
+  "actual_test_last_close_utc": "2026-06-15T16:00:00+00:00",
+  "actual_test_bars": 14145,
+  "atr_method": "Wilder RMA seeded with SMA of the first 14 true-range values",
+  "execution": "Signals/fills at close; 0.1% default fee each side; no slippage",
+  "strategy_rules": {
+    "start": "2020-01-01",
+    "end": "2026-11-18",
+    "warmup_start": "2019-08-20",
+    "capital": 10000.0,
+    "fee": 0.001,
+    "ema_len": 200,
+    "entry_len": 20,
+    "exit_len": 10,
+    "atr_len": 14,
+    "trail": 0.08,
+    "breaker_dd": 0.15,
+    "risk_per_atr": 0.01,
+    "bar_hours": 4
+  }
+}

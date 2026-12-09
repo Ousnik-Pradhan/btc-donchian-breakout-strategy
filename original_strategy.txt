@@ -1,0 +1,66 @@
+STRATEGY: Donchian 20/10 Breakout + EMA200 Trend Filter, ATR-Sized (1% risk), 15% Equity Breaker
+
+MARKET & DATA
+- Instrument: BTCUSDT spot, Binance
+- Timeframe: 4-hour candles (UTC)
+- Test window: 2020-01-01 00:00 UTC to 2026-11-18 (last completed day)
+- Indicator warm-up: load history from ~2019-08-20 so EMA200/ATR/channels are fully formed
+before 2020-01-01; trading may begin on the first bar of the window
+- Direction: long only, one position at a time, no pyramiding, no take profit
+
+INDICATORS (all on 4h bars, computed on CLOSE unless stated)
+- EMA200: exponential moving average of close, length 200
+- Entry channel: highest CLOSE of the 20 bars BEFORE the current bar (current bar excluded,
+i.e. the channel value from the previous bar)
+- Exit channel: lowest CLOSE of the last 10 bars (Donchian lower band built from closes)
+- ATR(14): Average True Range, length 14, Wilder smoothing (RMA) of the true range
+
+ENTRY (evaluated at each 4h bar close, only when flat and the breaker is not active)
+All must be true:
+1. Close > previous bar's 20-bar highest close (close-based breakout)
+2. Close > EMA200
+3. Equity circuit breaker is not in "paused" state (see below)
+Fill: market order at the signal bar's close price.
+
+POSITION SIZING (fixed at entry, not rebalanced while the trade is open)
+position_fraction_of_equity = min( 1.00 , 0.01 / (ATR14 / Close) )
+i.e. size% = min(100%, 1% / (ATR as % of price))
+-> targets ~1% of equity move per 1 ATR move; smaller size when volatility is high.
+Values read on the signal bar's close. Remainder of equity stays in cash (USDT). No leverage.
+
+EXIT (evaluated at each 4h bar close; whichever triggers first)
+1. Channel exit: Close <= lowest close of the last 10 bars
+2. Trailing stop: Close <= 0.92 x (highest CLOSE since entry) (8% trail, close-based,
+not intrabar highs/lows)
+3. Equity circuit breaker trip (below)
+Fill: market order at that bar's close.
+
+EQUITY CIRCUIT BREAKER (15%)
+- Track peak account equity (marked to market on each 4h close).
+- If equity <= 0.85 x peak equity: close any open position immediately (at bar close)
+and enter "paused" state - no new entries.
+- Re-arm: stay paused until price first closes BELOW EMA200, and then later closes back
+ABOVE EMA200. On re-arm, reset the equity peak to current equity and resume normal entries
+(a normal breakout signal is still required to enter).
+- Because the peak resets after each re-arm, separate breaker trips can stack, so total
+max drawdown can exceed 15%.
+
+COSTS & EXECUTION
+- Starting capital: 10,000 USDT
+- Fees: 0.1% per side (maker and taker), charged on traded notional at entry and exit
+- Slippage: none
+- All signals and fills on bar close, no intrabar stops, no lookahead
+
+REFERENCE RESULTS (from my run, 2020-01-01 to 2026-11-18, ran in a code sandbox,
+not engine-verified)
+- Total return: 313.4%
+- Max drawdown: 22.6% (measured on DAILY equity - intraday swings may be missed)
+- Trades: 262
+- Sharpe: 1.04 (daily returns, 365-day year, no risk-free rate)
+
+COMPARISON VERSIONS (same rules, different sizing)
+- 2% ATR risk target: return 475.32%, CAGR 28.9%, max DD 28.03%, win rate 39.16%,
+profit factor 1.33, 263 trades, Sharpe 1.01
+- 100% equity per trade (no ATR sizing): return 486.59%, max DD 28.06%, 260 trades,
+win rate 38.46%, Sharpe 1.01
+- Buy & hold BTC, 2020-01-01 to 2026-11-18: return 775.84%, max DD 76.63%, Sharpe 0.83

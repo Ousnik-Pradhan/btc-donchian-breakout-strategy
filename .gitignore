@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Generated temporary files
+*.log
+.pytest_cache/
+.mypy_cache/
+
+# Keep committed research outputs and supplied historical data.
